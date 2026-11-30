@@ -36,6 +36,14 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
             try? SMAppService.mainApp.register()
         }
 
+        // Uygulama taşındıysa (ya da adı değiştiyse) açılış kaydı eski yeri gösterir; yenile.
+        let yol = Bundle.main.bundlePath
+        if SMAppService.mainApp.status == .enabled, defaults.string(forKey: "acilisYolu") != yol {
+            try? SMAppService.mainApp.unregister()
+            try? SMAppService.mainApp.register()
+        }
+        defaults.set(yol, forKey: "acilisYolu")
+
         if defaults.bool(forKey: "suresiz") {
             uyanikTut(saniye: nil)
         } else {
