@@ -12,6 +12,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // Uyku engeli
     private var caffeinate: Process?
     private var bitis: Date?          // süreli modda bitiş saati
+    private var seciliSaat: Int?      // süreli modda seçilen saat
     private var bitisZamanlayici: Timer?
     private let saatler = [1, 2, 4, 8]
 
@@ -77,6 +78,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 guard let self, self.caffeinate === biten else { return }
                 self.caffeinate = nil
                 self.bitis = nil
+                self.seciliSaat = nil
                 self.simgeyiGuncelle()
             }
         }
@@ -84,6 +86,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
             try p.run()
             caffeinate = p
             bitis = saniye.map { Date().addingTimeInterval(TimeInterval($0)) }
+            seciliSaat = saniye.map { $0 / 3600 }
             defaults.set(saniye == nil, forKey: "suresiz")
         } catch {
             caffeinate = nil
@@ -95,6 +98,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let eski = caffeinate
         caffeinate = nil
         bitis = nil
+        seciliSaat = nil
         eski?.terminate()
         defaults.set(false, forKey: "suresiz")
         simgeyiGuncelle()
@@ -232,7 +236,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
         baslik.isEnabled = false
         menu.addItem(baslik)
 
-        let hic = NSMenuItem(title: "Hiç uyutma", action: #selector(hicUyutma), keyEquivalent: "")
+        let hic = NSMenuItem(title: "Hiç uyutma", action: #selector(hicUyutma(_:)), keyEquivalent: "")
         hic.target = self
         hic.state = (uyanik && bitis == nil) ? .on : .off
         menu.addItem(hic)
@@ -241,13 +245,9 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let item = NSMenuItem(title: "\(saat) saat uyutma", action: #selector(sureliUyanik(_:)), keyEquivalent: "")
             item.target = self
             item.tag = saat
+            item.state = (uyanik && seciliSaat == saat) ? .on : .off
             menu.addItem(item)
         }
-
-        let kapat = NSMenuItem(title: "Mac uyuyabilsin", action: #selector(uykuEngeliniKapat), keyEquivalent: "")
-        kapat.target = self
-        kapat.isEnabled = uyanik
-        menu.addItem(kapat)
 
         menu.addItem(.separator())
 
@@ -287,11 +287,14 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(cik)
     }
 
-    @objc private func hicUyutma() { uyanikTut(saniye: nil) }
+    // Tik kutusu gibi: işaretli olana yeniden basınca tik kalkar, Mac uyuyabilir.
+    @objc private func hicUyutma(_ sender: NSMenuItem) {
+        if sender.state == .on { engeliKaldir() } else { uyanikTut(saniye: nil) }
+    }
 
-    @objc private func sureliUyanik(_ sender: NSMenuItem) { uyanikTut(saniye: sender.tag * 3600) }
-
-    @objc private func uykuEngeliniKapat() { engeliKaldir() }
+    @objc private func sureliUyanik(_ sender: NSMenuItem) {
+        if sender.state == .on { engeliKaldir() } else { uyanikTut(saniye: sender.tag * 3600) }
+    }
 
     @objc private func acilistaBaslat() {
         do {
