@@ -1,6 +1,6 @@
-<p align="center"><img src="Icon/Uyanik-1024.png" width="160" alt="Uyanık simgesi"></p>
+<p align="center"><img src="Icon/Uyanik-1024.png" width="160" alt="Uyanik simgesi"></p>
 
-# ☕️ Uyanık
+# ☕️ Uyanik
 
 Mac'i uyutmayan, kopyaladıklarını hatırlayan, küçücük bir menü çubuğu uygulaması.
 Amphetamine ile Maccy'nin işini tek bir minik uygulamada yapar.
@@ -11,15 +11,15 @@ Amphetamine ile Maccy'nin işini tek bir minik uygulamada yapar.
 - **Mac açılınca başlat:** Tek tıkla oturum açma öğelerine eklenir.
 
 Dock'ta simge yok, pencere yok, reklam yok, internete bağlanmaz. Tek bir Swift dosyası, hiçbir bağımlılığı yok.
-Uyku engeli için macOS'un kendi `caffeinate` aracını kullanır; Uyanık kapanınca engel de kendiliğinden kalkar.
+Uyku engeli için macOS'un kendi `caffeinate` aracını kullanır; Uyanik kapanınca engel de kendiliğinden kalkar.
 
 ## Kurulum
 
-1. [Releases](../../releases) sayfasından `Uyanik.zip` dosyasını indir, aç ve `Uyanık.app`'i **Uygulamalar** klasörüne sürükle.
+1. [Releases](../../releases) sayfasından `Uyanik.zip` dosyasını indir, aç ve `Uyanik.app`'i **Uygulamalar** klasörüne sürükle.
 2. Uygulama Apple'a kayıtlı bir geliştirici imzası taşımadığı için ilk açılışta macOS uyarı verir. Uygulamaya **sağ tıklayıp → Aç** demen yeterli.
    Olmazsa Terminal'de:
    ```bash
-   xattr -dr com.apple.quarantine /Applications/Uyanık.app
+   xattr -dr com.apple.quarantine /Applications/Uyanik.app
    ```
 
 macOS 13 (Ventura) ve üstü; Apple Silicon ve Intel.
@@ -30,7 +30,7 @@ macOS 13 (Ventura) ve üstü; Apple Silicon ve Intel.
 git clone https://github.com/yunusdemirbag/uyanik.git
 cd uyanik
 ./build.sh
-open "build/Uyanık.app"
+open "build/Uyanik.app"
 ```
 
 Xcode Komut Satırı Araçları yeterli (`xcode-select --install`).

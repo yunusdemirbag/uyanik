@@ -1,4 +1,4 @@
-// Uyanık uygulama simgesini çizer: swift Icon/simge-ciz.swift Icon/Uyanik-1024.png
+// Uyanik uygulama simgesini çizer: swift Icon/simge-ciz.swift Icon/Uyanik-1024.png
 // Fincan ve arkasında kayık bir kopyası: "uyanık" + "kopyala".
 
 import AppKit

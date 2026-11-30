@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Uyanık</string>
+	<string>Uyanik</string>
 	<key>CFBundleExecutable</key>
 	<string>Uyanik</string>
 	<key>CFBundleIconFile</key>
@@ -11,7 +11,7 @@
 	<key>CFBundleIdentifier</key>
 	<string>local.yunus.uyanik</string>
 	<key>CFBundleName</key>
-	<string>Uyanık</string>
+	<string>Uyanik</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

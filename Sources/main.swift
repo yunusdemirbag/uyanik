@@ -1,4 +1,4 @@
-// Uyanık — Mac'i uyutmayan, kopyaladıklarını hatırlayan küçük bir menü çubuğu uygulaması.
+// Uyanik — Mac'i uyutmayan, kopyaladıklarını hatırlayan küçük bir menü çubuğu uygulaması.
 // Tek dosya, bağımlılık yok. Uyku engeli için macOS'un kendi `caffeinate` aracını kullanır.
 
 import AppKit
@@ -27,7 +27,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.delegate = self
         statusItem.menu = menu
-        statusItem.button?.toolTip = "Uyanık: Mac uyumuyor"
+        statusItem.button?.toolTip = "Uyanik: Mac uyumuyor"
 
         // İlk açılışta kendini oturum açma öğelerine ekler.
         if !defaults.bool(forKey: "kuruldu") {
@@ -60,7 +60,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/usr/bin/caffeinate")
         // -d ekran, -i sistem, -m disk, -s (prize takılıyken) sistem uykusunu engeller.
-        // -w: Uyanık kapanırsa caffeinate de kendiliğinden biter.
+        // -w: Uyanik kapanırsa caffeinate de kendiliğinden biter.
         var args = ["-dims", "-w", String(ProcessInfo.processInfo.processIdentifier)]
         if let saniye { args += ["-t", String(saniye)] }
         p.arguments = args
@@ -98,7 +98,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard let button = statusItem.button else { return }
         button.image = Self.menuSimgesi(dolu: uyanik)
         button.appearsDisabled = !uyanik
-        button.toolTip = uyanik ? "Uyanık: Mac uyumuyor" : "Uyanık: Mac uyuyabilir"
+        button.toolTip = uyanik ? "Uyanik: Mac uyumuyor" : "Uyanik: Mac uyuyabilir"
     }
 
     /// Uygulama simgesinin sade hâli: fincan ve arkasında kayık kopyası.
@@ -168,7 +168,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return true
         }
         simge.isTemplate = true
-        simge.accessibilityDescription = "Uyanık"
+        simge.accessibilityDescription = "Uyanik"
         return simge
     }
 
@@ -214,9 +214,9 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if uyanik, let bitis {
             let f = DateFormatter()
             f.dateFormat = "HH:mm"
-            durum = "☕️ Uyanık — \(f.string(from: bitis))'e kadar"
+            durum = "☕️ Uyanik — \(f.string(from: bitis))'e kadar"
         } else if uyanik {
-            durum = "☕️ Uyanık — süresiz"
+            durum = "☕️ Uyanik — süresiz"
         } else {
             durum = "💤 Normal — Mac uyuyabilir"
         }
@@ -295,7 +295,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
         } catch {
             let uyari = NSAlert()
             uyari.messageText = "Açılışta başlatma ayarlanamadı"
-            uyari.informativeText = "Sistem Ayarları > Genel > Oturum Açma Öğeleri bölümünden Uyanık'ı ekleyebilirsin."
+            uyari.informativeText = "Sistem Ayarları > Genel > Oturum Açma Öğeleri bölümünden Uyanik'i ekleyebilirsin."
             NSApp.activate(ignoringOtherApps: true)
             uyari.runModal()
         }

@@ -1,8 +1,8 @@
 #!/bin/sh
-# Uyanık.app'i derler: ./build.sh  →  build/Uyanık.app
+# Uyanik.app'i derler: ./build.sh  →  build/Uyanik.app
 set -e
 cd "$(dirname "$0")"
-APP="build/Uyanık.app"
+APP="build/Uyanik.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp Icon/Uyanik.icns "$APP/Contents/Resources/Uyanik.icns"
