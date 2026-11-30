@@ -1,6 +1,9 @@
+<p align="center"><img src="Icon/Uyanik-1024.png" width="160" alt="Uyanık simgesi"></p>
+
 # ☕️ Uyanık
 
 Mac'i uyutmayan, kopyaladıklarını hatırlayan, küçücük bir menü çubuğu uygulaması.
+Amphetamine ile Maccy'nin işini tek bir minik uygulamada yapar.
 
 - **Hiç uyutma:** Mac, ekran ve disk sen kapatana kadar uyumaz.
 - **Süreli:** 1, 2, 4 ya da 8 saat uyanık kalır, sonra normale döner. Menüde "14:30'e kadar" gibi bitiş saati görünür.

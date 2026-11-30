@@ -96,12 +96,80 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func simgeyiGuncelle() {
         guard let button = statusItem.button else { return }
-        let ad = uyanik ? "cup.and.saucer.fill" : "cup.and.saucer"
-        let simge = NSImage(systemSymbolName: ad, accessibilityDescription: "Uyanık")
-        simge?.isTemplate = true
-        button.image = simge
+        button.image = Self.menuSimgesi(dolu: uyanik)
         button.appearsDisabled = !uyanik
         button.toolTip = uyanik ? "Uyanık: Mac uyumuyor" : "Uyanık: Mac uyuyabilir"
+    }
+
+    /// Uygulama simgesinin sade hâli: fincan ve arkasında kayık kopyası.
+    /// Uyanıkken öndeki fincan dolu ve buharlı, normalde yalnız çerçeve.
+    private static func menuSimgesi(dolu: Bool) -> NSImage {
+        let simge = NSImage(size: NSSize(width: 20, height: 18), flipped: true) { _ in
+            NSColor.black.set()
+
+            func fincan(_ x: CGFloat, _ y: CGFloat) -> NSBezierPath {
+                let w: CGFloat = 10, h: CGFloat = 8, r: CGFloat = 3.6
+                let p = NSBezierPath()
+                p.move(to: NSPoint(x: x, y: y))
+                p.line(to: NSPoint(x: x + w, y: y))
+                p.line(to: NSPoint(x: x + w, y: y + h - r))
+                p.appendArc(from: NSPoint(x: x + w, y: y + h), to: NSPoint(x: x + w - r, y: y + h), radius: r)
+                p.line(to: NSPoint(x: x + r, y: y + h))
+                p.appendArc(from: NSPoint(x: x, y: y + h), to: NSPoint(x: x, y: y + h - r), radius: r)
+                p.close()
+                return p
+            }
+
+            // Arkadaki kopya
+            let kopya = fincan(2.5, 7)
+            kopya.lineWidth = 1.2
+            kopya.stroke()
+
+            // Öndeki fincan, kopyanın üstünü temizleyerek
+            let on = fincan(5.5, 5)
+            NSGraphicsContext.current?.compositingOperation = .clear
+            on.fill()
+            NSGraphicsContext.current?.compositingOperation = .sourceOver
+            if dolu {
+                on.fill()
+            } else {
+                on.lineWidth = 1.4
+                on.stroke()
+            }
+
+            // Kulp
+            let kulp = NSBezierPath()
+            kulp.appendArc(withCenter: NSPoint(x: 16, y: 8.2), radius: 2,
+                           startAngle: -90, endAngle: 90, clockwise: false)
+            kulp.lineWidth = 1.4
+            kulp.stroke()
+
+            // Buhar
+            if dolu {
+                for x in [9.0, 12.0] as [CGFloat] {
+                    let b = NSBezierPath()
+                    b.move(to: NSPoint(x: x, y: 3.6))
+                    b.curve(to: NSPoint(x: x, y: 0.4),
+                            controlPoint1: NSPoint(x: x - 1.2, y: 2.5),
+                            controlPoint2: NSPoint(x: x + 1.2, y: 1.5))
+                    b.lineWidth = 1.1
+                    b.lineCapStyle = .round
+                    b.stroke()
+                }
+            }
+
+            // Tabak
+            let tabak = NSBezierPath()
+            tabak.move(to: NSPoint(x: 2, y: 16.6))
+            tabak.line(to: NSPoint(x: 18, y: 16.6))
+            tabak.lineWidth = 1.4
+            tabak.lineCapStyle = .round
+            tabak.stroke()
+            return true
+        }
+        simge.isTemplate = true
+        simge.accessibilityDescription = "Uyanık"
+        return simge
     }
 
     // MARK: Pano geçmişi

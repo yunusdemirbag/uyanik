@@ -4,7 +4,8 @@ set -e
 cd "$(dirname "$0")"
 APP="build/Uyanık.app"
 rm -rf "$APP"
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+cp Icon/Uyanik.icns "$APP/Contents/Resources/Uyanik.icns"
 cp Info.plist "$APP/Contents/Info.plist"
 swiftc -O -target arm64-apple-macos13.0 Sources/main.swift -o build/Uyanik-arm64
 swiftc -O -target x86_64-apple-macos13.0 Sources/main.swift -o build/Uyanik-x86_64
