@@ -244,7 +244,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.addItem(item)
         }
 
-        let kapat = NSMenuItem(title: "Uyku engelini kapat", action: #selector(uykuEngeliniKapat), keyEquivalent: "")
+        let kapat = NSMenuItem(title: "Mac uyuyabilsin", action: #selector(uykuEngeliniKapat), keyEquivalent: "")
         kapat.target = self
         kapat.isEnabled = uyanik
         menu.addItem(kapat)
