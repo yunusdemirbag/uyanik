@@ -226,37 +226,45 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if uyanik, let bitis {
             let f = DateFormatter()
             f.dateFormat = "HH:mm"
-            durum = "☕️ Uyanik — \(f.string(from: bitis))'e kadar"
+            durum = "☕️ Uyanik — Bitiş \(f.string(from: bitis))"
         } else if uyanik {
-            durum = "☕️ Uyanik — süresiz"
+            durum = "☕️ Uyanik — Süresiz"
         } else {
-            durum = "💤 Normal — Mac uyuyabilir"
+            durum = "💤 Normal Mod"
         }
         let baslik = NSMenuItem(title: durum, action: nil, keyEquivalent: "")
         baslik.isEnabled = false
         menu.addItem(baslik)
 
-        let hic = NSMenuItem(title: "Hiç uyutma", action: #selector(hicUyutma(_:)), keyEquivalent: "")
+        let normal = NSMenuItem(title: "Normal Mod", action: #selector(normalMod), keyEquivalent: "")
+        normal.target = self
+        normal.state = uyanik ? .off : .on
+        if #available(macOS 14.4, *) {
+            normal.subtitle = "Mac uyuyabilir"
+        } else {
+            normal.toolTip = "Mac uyuyabilir"
+        }
+        menu.addItem(normal)
+
+        let hic = NSMenuItem(title: "Hiç Uyutma", action: #selector(hicUyutma(_:)), keyEquivalent: "")
         hic.target = self
         hic.state = (uyanik && bitis == nil) ? .on : .off
-        ipucuEkle(hic)
         menu.addItem(hic)
 
         for saat in saatler {
-            let item = NSMenuItem(title: "\(saat) saat uyutma", action: #selector(sureliUyanik(_:)), keyEquivalent: "")
+            let item = NSMenuItem(title: "\(saat) Saat Uyutma", action: #selector(sureliUyanik(_:)), keyEquivalent: "")
             item.target = self
             item.tag = saat
             item.state = (uyanik && seciliSaat == saat) ? .on : .off
-            ipucuEkle(item)
             menu.addItem(item)
         }
 
         menu.addItem(.separator())
 
-        let gecmisItem = NSMenuItem(title: "Son kopyalananlar", action: nil, keyEquivalent: "")
+        let gecmisItem = NSMenuItem(title: "Son Kopyalananlar", action: nil, keyEquivalent: "")
         let alt = NSMenu()
         if gecmis.isEmpty {
-            let bos = NSMenuItem(title: "Henüz bir şey kopyalanmadı", action: nil, keyEquivalent: "")
+            let bos = NSMenuItem(title: "Henüz Bir Şey Kopyalanmadı", action: nil, keyEquivalent: "")
             bos.isEnabled = false
             alt.addItem(bos)
         } else {
@@ -271,7 +279,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 alt.addItem(item)
             }
             alt.addItem(.separator())
-            let temizle = NSMenuItem(title: "Listeyi temizle", action: #selector(gecmisiTemizle), keyEquivalent: "")
+            let temizle = NSMenuItem(title: "Listeyi Temizle", action: #selector(gecmisiTemizle), keyEquivalent: "")
             temizle.target = self
             alt.addItem(temizle)
         }
@@ -280,7 +288,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(.separator())
 
-        let acilis = NSMenuItem(title: "Mac açılınca başlat", action: #selector(acilistaBaslat), keyEquivalent: "")
+        let acilis = NSMenuItem(title: "Mac Açılınca Başlat", action: #selector(acilistaBaslat), keyEquivalent: "")
         acilis.target = self
         acilis.state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(acilis)
@@ -289,16 +297,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(cik)
     }
 
-    /// İşaretli seçeneğin altına "tıklayınca kapanır" açıklaması koyar.
-    private func ipucuEkle(_ item: NSMenuItem) {
-        guard item.state == .on else { return }
-        let ipucu = "Kapatmak için tıkla, Mac normale döner"
-        if #available(macOS 14.4, *) {
-            item.subtitle = ipucu
-        } else {
-            item.toolTip = ipucu
-        }
-    }
+    @objc private func normalMod() { engeliKaldir() }
 
     // Tik kutusu gibi: işaretli olana yeniden basınca tik kalkar, Mac uyuyabilir.
     @objc private func hicUyutma(_ sender: NSMenuItem) {

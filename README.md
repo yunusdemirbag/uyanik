@@ -5,8 +5,9 @@
 Mac'i uyutmayan, kopyaladıklarını hatırlayan, küçücük bir menü çubuğu uygulaması.
 Amphetamine ile Maccy'nin işini tek bir minik uygulamada yapar.
 
-- **Hiç uyutma:** Mac, ekran ve disk sen kapatana kadar uyumaz.
-- **Süreli:** 1, 2, 4 ya da 8 saat uyanık kalır, sonra normale döner. Menüde "14:30'e kadar" gibi bitiş saati görünür.
+- **Normal Mod:** Mac her zamanki gibi uyuyabilir.
+- **Hiç Uyutma:** Mac, ekran ve disk sen kapatana kadar uyumaz.
+- **Süreli:** 1, 2, 4 ya da 8 saat uyanık kalır, sonra normale döner. Menüde "Bitiş 14:30" gibi bitiş saati görünür.
 - **Son kopyalananlar:** Kopyaladığın son 20 metin menüde durur, tıklayınca yeniden kopyalanır. Parola yöneticilerinin gizli işaretlediği içerikler kaydedilmez.
 - **Mac açılınca başlat:** Tek tıkla oturum açma öğelerine eklenir.
 
