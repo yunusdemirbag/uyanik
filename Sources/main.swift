@@ -4,6 +4,10 @@
 import AppKit
 import ServiceManagement
 
+/// Mac'in dili Türkçeyse Türkçe, değilse İngilizce yazı.
+private let turkce = Locale.preferredLanguages.first?.lowercased().hasPrefix("tr") ?? false
+private func t(_ tr: String, _ en: String) -> String { turkce ? tr : en }
+
 final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let menu = NSMenu()
@@ -28,7 +32,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.delegate = self
         statusItem.menu = menu
-        statusItem.button?.toolTip = "Uyanik: Mac uyumuyor"
+        statusItem.button?.toolTip = t("Uyanik: Mac uyumuyor", "Uyanik: Mac stays awake")
 
         // İlk açılışta kendini oturum açma öğelerine ekler.
         if !defaults.bool(forKey: "kuruldu") {
@@ -110,7 +114,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard let button = statusItem.button else { return }
         button.image = Self.menuSimgesi(dolu: uyanik)
         button.appearsDisabled = !uyanik
-        button.toolTip = uyanik ? "Uyanik: Mac uyumuyor" : "Uyanik: Mac uyuyabilir"
+        button.toolTip = uyanik ? t("Uyanik: Mac uyumuyor", "Uyanik: Mac stays awake") : t("Uyanik: Mac uyuyabilir", "Uyanik: Mac can sleep")
     }
 
     /// Uygulama simgesinin sade hâli: fincan ve arkasında kayık kopyası.
@@ -226,33 +230,33 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if uyanik, let bitis {
             let f = DateFormatter()
             f.dateFormat = "HH:mm"
-            durum = "☕️ Uyanik — Bitiş \(f.string(from: bitis))"
+            durum = t("☕️ Uyanik — Bitiş", "☕️ Uyanik — Until") + " " + f.string(from: bitis)
         } else if uyanik {
-            durum = "☕️ Uyanik — Süresiz"
+            durum = t("☕️ Uyanik — Süresiz", "☕️ Uyanik — Indefinitely")
         } else {
-            durum = "💤 Normal Mod"
+            durum = t("💤 Normal Mod", "💤 Normal Mode")
         }
         let baslik = NSMenuItem(title: durum, action: nil, keyEquivalent: "")
         baslik.isEnabled = false
         menu.addItem(baslik)
 
-        let normal = NSMenuItem(title: "Normal Mod", action: #selector(normalMod), keyEquivalent: "")
+        let normal = NSMenuItem(title: t("Normal Mod", "Normal Mode"), action: #selector(normalMod), keyEquivalent: "")
         normal.target = self
         normal.state = uyanik ? .off : .on
         if #available(macOS 14.4, *) {
-            normal.subtitle = "Mac uyuyabilir"
+            normal.subtitle = t("Mac uyuyabilir", "Mac can sleep")
         } else {
-            normal.toolTip = "Mac uyuyabilir"
+            normal.toolTip = t("Mac uyuyabilir", "Mac can sleep")
         }
         menu.addItem(normal)
 
-        let hic = NSMenuItem(title: "Hiç Uyutma", action: #selector(hicUyutma(_:)), keyEquivalent: "")
+        let hic = NSMenuItem(title: t("Hiç Uyutma", "Never Sleep"), action: #selector(hicUyutma(_:)), keyEquivalent: "")
         hic.target = self
         hic.state = (uyanik && bitis == nil) ? .on : .off
         menu.addItem(hic)
 
         for saat in saatler {
-            let item = NSMenuItem(title: "\(saat) Saat Uyutma", action: #selector(sureliUyanik(_:)), keyEquivalent: "")
+            let item = NSMenuItem(title: t("\(saat) Saat Uyutma", saat == 1 ? "Keep Awake for 1 Hour" : "Keep Awake for \(saat) Hours"), action: #selector(sureliUyanik(_:)), keyEquivalent: "")
             item.target = self
             item.tag = saat
             item.state = (uyanik && seciliSaat == saat) ? .on : .off
@@ -261,10 +265,10 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(.separator())
 
-        let gecmisItem = NSMenuItem(title: "Son Kopyalananlar", action: nil, keyEquivalent: "")
+        let gecmisItem = NSMenuItem(title: t("Son Kopyalananlar", "Recently Copied"), action: nil, keyEquivalent: "")
         let alt = NSMenu()
         if gecmis.isEmpty {
-            let bos = NSMenuItem(title: "Henüz Bir Şey Kopyalanmadı", action: nil, keyEquivalent: "")
+            let bos = NSMenuItem(title: t("Henüz Bir Şey Kopyalanmadı", "Nothing Copied Yet"), action: nil, keyEquivalent: "")
             bos.isEnabled = false
             alt.addItem(bos)
         } else {
@@ -279,7 +283,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 alt.addItem(item)
             }
             alt.addItem(.separator())
-            let temizle = NSMenuItem(title: "Listeyi Temizle", action: #selector(gecmisiTemizle), keyEquivalent: "")
+            let temizle = NSMenuItem(title: t("Listeyi Temizle", "Clear List"), action: #selector(gecmisiTemizle), keyEquivalent: "")
             temizle.target = self
             alt.addItem(temizle)
         }
@@ -288,12 +292,12 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(.separator())
 
-        let acilis = NSMenuItem(title: "Mac Açılınca Başlat", action: #selector(acilistaBaslat), keyEquivalent: "")
+        let acilis = NSMenuItem(title: t("Mac Açılınca Başlat", "Launch at Login"), action: #selector(acilistaBaslat), keyEquivalent: "")
         acilis.target = self
         acilis.state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(acilis)
 
-        let cik = NSMenuItem(title: "Çıkış", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let cik = NSMenuItem(title: t("Çıkış", "Quit"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.addItem(cik)
     }
 
@@ -317,8 +321,9 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
         } catch {
             let uyari = NSAlert()
-            uyari.messageText = "Açılışta başlatma ayarlanamadı"
-            uyari.informativeText = "Sistem Ayarları > Genel > Oturum Açma Öğeleri bölümünden Uyanik'i ekleyebilirsin."
+            uyari.messageText = t("Açılışta başlatma ayarlanamadı", "Couldn't set launch at login")
+            uyari.informativeText = t("Sistem Ayarları > Genel > Oturum Açma Öğeleri bölümünden Uyanik'i ekleyebilirsin.",
+                                  "You can add Uyanik in System Settings > General > Login Items.")
             NSApp.activate(ignoringOtherApps: true)
             uyari.runModal()
         }
