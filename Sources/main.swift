@@ -239,6 +239,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let hic = NSMenuItem(title: "Hiç uyutma", action: #selector(hicUyutma(_:)), keyEquivalent: "")
         hic.target = self
         hic.state = (uyanik && bitis == nil) ? .on : .off
+        ipucuEkle(hic)
         menu.addItem(hic)
 
         for saat in saatler {
@@ -246,6 +247,7 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
             item.target = self
             item.tag = saat
             item.state = (uyanik && seciliSaat == saat) ? .on : .off
+            ipucuEkle(item)
             menu.addItem(item)
         }
 
@@ -285,6 +287,17 @@ final class Uyanik: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         let cik = NSMenuItem(title: "Çıkış", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.addItem(cik)
+    }
+
+    /// İşaretli seçeneğin altına "tıklayınca kapanır" açıklaması koyar.
+    private func ipucuEkle(_ item: NSMenuItem) {
+        guard item.state == .on else { return }
+        let ipucu = "Kapatmak için tıkla, Mac normale döner"
+        if #available(macOS 14.4, *) {
+            item.subtitle = ipucu
+        } else {
+            item.toolTip = ipucu
+        }
     }
 
     // Tik kutusu gibi: işaretli olana yeniden basınca tik kalkar, Mac uyuyabilir.
